@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSkill Architect — Official Completion Certificate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Grid */
+    .main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 28px 28px;
+      display: grid;
+      grid-template-columns: 388px 1fr;
+      gap: 24px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .panel .lead {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+
+    /* Code Verification Gate */
+    .verify-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .verify-box.verified {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .verify-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .verify-row input {
+      flex: 1;
+      height: 38px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #ffffff;
+    }
+
+    .verify-row input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .verify-row input.error {
+      border-color: #b91c1c;
+    }
+
+    .btn-verify {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-verify:hover:not(:disabled) {
+      background: var(--blue-dark);
+    }
+
+    .btn-verify:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .verify-status {
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .verify-status.ok {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .verify-status.err {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .field label .opt {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .field label .req {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .field input {
+      width: 100%;
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--navy);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .field input.error {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b91c1c;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      height: 43px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-toast.visible {
+      display: flex;
+    }
+
+    .zero-pii-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Preview Pane */
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+    }
+
+    .live-dot.unlocked {
+      background: #10b981;
+    }
+
+    .preview-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .canvas-stage {
+      background: #e2e8f0;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #certCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      background: #ffffff;
+      user-select: none;
+    }
+
+    .family-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Hidden print image container */
+    #printOnly {
+      display: none;
+    }
+
+    @media (max-width: 1020px) {
+      .main {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .topbar {
+        padding: 12px 18px;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+      }
+      .topbar,
+      .main {
+        display: none !important;
+      }
+      #printOnly {
+        display: block !important;
+        width: 100vw;
+        height: 100vh;
+      }
+      #printImg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://eduskill-architect-web.vercel.app/" target="_blank" rel="noopener">
+      <div class="brand-mark">EA</div>
+      <div class="brand-text">
+        <h1>EduSkill Architect</h1>
+        <span>TDLL6311 · Official Course Certificate Generator</span>
+      </div>
+    </a>
+    <div class="privacy-pill">
+      <span>✓</span>
+      <span>Zero Personal Data · Generated 100% Locally in Your Browser</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Left Form -->
+    <section class="panel" aria-label="Certificate Details">
+      <div class="badge">★ Course Complete · 5.2</div>
+      <h2>Claim Your Certificate</h2>
+      <p class="lead">
+        Verify your live Completion Code, then enter your name to download your official certificate as PNG or PDF.
+      </p>
+
+      <!-- Step 1: Time-Window Completion Code Verification -->
+      <div id="verifyBox" class="verify-box">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="codeInput">
+            <span>Step 1 · Completion Code / 通關碼</span>
+            <span class="req">Live Verification</span>
+          </label>
+          <div class="verify-row">
+            <input
+              id="codeInput"
+              type="text"
+              maxlength="24"
+              placeholder="WCV-XXXX-PASS"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="verifyBtn" type="button" class="btn-verify">Verify</button>
+          </div>
+          <div id="verifyStatus" class="verify-status">
+            Enter your live code from EduSkill Architect to unlock download.
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nameInput">
+          <span>Step 2 · Full Name / 姓名</span>
+          <span class="req">Required 必填</span>
+        </label>
+        <input
+          id="nameInput"
+          type="text"
+          maxlength="48"
+          placeholder="e.g. Ms. Wong / 陳大文"
+          autocomplete="name"
+        />
+        <div id="nameError" class="error-msg">Please enter your name before downloading your certificate.</div>
+      </div>
+
+      <div class="field">
+        <label for="orgInput">
+          <span>School / Organization / 學校或機構</span>
+          <span class="opt">Optional 選填</span>
+        </label>
+        <input
+          id="orgInput"
+          type="text"
+          maxlength="60"
+          placeholder="e.g. Hong Kong Secondary School"
+        />
+      </div>
+
+      <div class="actions">
+        <button id="downloadPngBtn" type="button" class="btn btn-primary" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="dlBtnLabel">Verify Code to Unlock PNG Download</span>
+        </button>
+        <button id="printPdfBtn" type="button" class="btn btn-secondary" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / Save as PDF (A4 Landscape)</span>
+        </button>
+      </div>
+
+      <div id="statusToast" class="status-toast" role="status" aria-live="polite">
+        <span>✓</span>
+        <span id="statusText">Certificate PNG downloaded!</span>
+      </div>
+
+      <p class="zero-pii-note">
+        <strong>Privacy Guardrail [B7]:</strong> Your name and school stay strictly inside your browser to render this image. Only your completion code is verified on the server; no personal data is transmitted or stored.
+      </p>
+    </section>
+
+    <!-- Right Live Preview -->
+    <section class="preview-pane" aria-label="Live Certificate Preview">
+      <div class="preview-header">
+        <div class="preview-title">
+          <span id="liveDot" class="live-dot"></span>
+          <span id="previewTitleText">Live Preview (Verify Code to Remove Watermark)</span>
+        </div>
+        <div class="preview-meta">A4 Landscape · 2480 × 1754 px (Print Quality)</div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="certCanvas" width="2480" height="1754" aria-label="Personalized EduSkill Architect Certificate Preview"></canvas>
+      </div>
+
+      <div class="family-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#1d4ed8"></span>Family A · Foundation &amp; Context</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#047857"></span>Family B · Structure &amp; Guardrails</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#b45309"></span>Family C · Pedagogical Inquiry</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#6d28d9"></span>Family D · Reasoning &amp; Verification</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="printOnly">
+    <img id="printImg" alt="EduSkill Architect Certificate" />
+  </div>
+
+  <script>
+    const canvas = document.getElementById("certCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const codeInput = document.getElementById("codeInput");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const verifyBox = document.getElementById("verifyBox");
+    const verifyStatus = document.getElementById("verifyStatus");
+    const nameInput = document.getElementById("nameInput");
+    const orgInput = document.getElementById("orgInput");
+    const nameError = document.getElementById("nameError");
+    const downloadPngBtn = document.getElementById("downloadPngBtn");
+    const dlBtnLabel = document.getElementById("dlBtnLabel");
+    const printPdfBtn = document.getElementById("printPdfBtn");
+    const liveDot = document.getElementById("liveDot");
+    const previewTitleText = document.getElementById("previewTitleText");
+    const statusToast = document.getElementById("statusToast");
+    const statusText = document.getElementById("statusText");
+    const printImg = document.getElementById("printImg");
+
+    let codeVerified = false;
+    let verifiedCodeStr = "";
+
+    // Prevent right-click saving canvas while locked
+    canvas.addEventListener("contextmenu", (e) => {
+      if (!codeVerified) e.preventDefault();
+    });
+
+    // Auto-format today's completion date
+    const todayDateStr = new Date().toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+
+    // Read optional query params (?name=...&org=...&code=...)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("name")) nameInput.value = params.get("name").slice(0, 48);
+    if (params.get("org")) orgInput.value = params.get("org").slice(0, 60);
+    if (params.get("code")) codeInput.value = params.get("code").trim().toUpperCase().slice(0, 13);
+
+    const THEME = {
+      bg: "#FFFFFF",
+      outerBorder: "#1D4ED8",
+      innerBorder: "#BFDBFE",
+      cornerAccent: "#1D4ED8",
+      titleColor: "#0F172A",
+      accentColor: "#1D4ED8",
+      pillBg: "#EFF6FF",
+      pillBorder: "#BFDBFE",
+      pillText: "#1D4ED8",
+      nameColor: "#0F172A",
+      divider: "#CBD5E1",
+      sealOuter: "#1D4ED8",
+      sealInner: "#EFF6FF",
+      sealText: "#1E40AF",
+      watermark: "rgba(29, 78, 216, 0.035)",
+    };
+
+    function hasCJK(str) {
+      return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(str);
+    }
+
+    function drawRoundedRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function drawCenteredRichLine(c, segments, cx, y) {
+      c.save();
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      let totalW = 0;
+      const widths = segments.map((seg) => {
+        c.font = seg.font;
+        const w = c.measureText(seg.text).width;
+        totalW += w;
+        return w;
+      });
+      let curX = cx - totalW / 2;
+      segments.forEach((seg, i) => {
+        c.font = seg.font;
+        c.fillStyle = seg.color;
+        c.fillText(seg.text, curX, y);
+        curX += widths[i];
+      });
+      c.restore();
+    }
+
+    function drawCornerOrnament(c, x, y, dx, dy, color) {
+      c.save();
+      c.strokeStyle = color;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(x, y + dy * 48);
+      c.lineTo(x, y);
+      c.lineTo(x + dx * 48, y);
+      c.stroke();
+
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.moveTo(x + dx * 16, y + dy * 38);
+      c.lineTo(x + dx * 16, y + dy * 16);
+      c.lineTo(x + dx * 38, y + dy * 16);
+      c.stroke();
+      c.restore();
+    }
+
+    function drawRosetteSeal(c, cx, cy, theme) {
+      c.save();
+      const outerR = 98;
+      const spikes = 28;
+
+      c.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const angle = (i * Math.PI) / spikes;
+        const r = i % 2 === 0 ? outerR : outerR - 8;
+        const px = cx + Math.cos(angle) * r;
+        const py = cy + Math.sin(angle) * r;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.fillStyle = theme.sealInner;
+      c.fill();
+      c.lineWidth = 4;
+      c.strokeStyle = theme.sealOuter;
+      c.stroke();
+
+      c.beginPath();
+      c.arc(cx, cy, 76, 0, Math.PI * 2);
+      c.lineWidth = 2.5;
+      c.strokeStyle = theme.sealOuter;
+      c.stroke();
+
+      c.beginPath();
+      c.setLineDash([5, 5]);
+      c.arc(cx, cy, 66, 0, Math.PI * 2);
+      c.lineWidth = 2;
+      c.strokeStyle = theme.sealOuter;
+      c.stroke();
+      c.setLineDash([]);
+
+      c.fillStyle = theme.sealOuter;
+      c.font = '700 24px "Inter", sans-serif';
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText("★", cx, cy - 30);
+
+      c.fillStyle = theme.sealText;
+      c.font = '800 23px "Inter", sans-serif';
+      c.fillText("VERIFIED", cx, cy + 2);
+
+      c.font = '700 16px "Inter", sans-serif';
+      c.fillStyle = theme.sealOuter;
+      c.fillText("TDLL6311", cx, cy + 28);
+      c.restore();
+    }
+
+    function drawOutcomeCard(c, x, y, w, h, opts) {
+      c.save();
+      drawRoundedRect(c, x, y, w, h, 20);
+      c.fillStyle = opts.cardBg;
+      c.fill();
+      c.lineWidth = 3;
+      c.strokeStyle = opts.border;
+      c.stroke();
+
+      c.font = '800 20px "Inter", sans-serif';
+      const badgeW = c.measureText(opts.badge).width + 38;
+      drawRoundedRect(c, x + 32, y + 28, badgeW, 42, 21);
+      c.fillStyle = opts.badgeBg;
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = opts.badgeBorder;
+      c.stroke();
+
+      c.fillStyle = opts.accent;
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      c.fillText(opts.badge, x + 51, y + 50);
+
+      c.fillStyle = "#0F172A";
+      c.font = '700 31px "Inter", sans-serif';
+      c.fillText(opts.title, x + 32, y + 104);
+
+      c.fillStyle = opts.accent;
+      c.font = '600 23px "Inter", sans-serif';
+      c.fillText(opts.subtitle, x + 32, y + 144);
+
+      c.fillStyle = "#475569";
+      c.font = '500 21px "Inter", sans-serif';
+      c.fillText(opts.body, x + 32, y + 182);
+      c.restore();
+    }
+
+    function renderCertificate() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const theme = THEME;
+
+      const rawName = nameInput.value.trim();
+      const displayName = rawName || "Your Name Here";
+      const isPlaceholder = !rawName;
+      const org = orgInput.value.trim();
+      const dateStr = todayDateStr;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Paper Background
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural watermark
+      ctx.save();
+      ctx.fillStyle = theme.watermark;
+      ctx.font = '800 540px "Inter", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("EA", W / 2, H / 2 + 10);
+      ctx.restore();
+
+      // 2. Outer Frame & Inner Frame
+      const m1 = 68;
+      const m2 = 96;
+      drawRoundedRect(ctx, m1, m1, W - m1 * 2, H - m1 * 2, 24);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = theme.outerBorder;
+      ctx.stroke();
+
+      drawRoundedRect(ctx, m2, m2, W - m2 * 2, H - m2 * 2, 16);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = theme.innerBorder;
+      ctx.stroke();
+
+      // 4-Family color ribbon
+      const ribbonY = m2 + 2;
+      const ribbonX = m2 + 18;
+      const ribbonW = W - (m2 + 18) * 2;
+      const segW = ribbonW / 4;
+      const familyColors = ["#1D4ED8", "#047857", "#B45309", "#6D28D9"];
+      familyColors.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(ribbonX + segW * i, ribbonY, segW + 0.5, 10);
+      });
+
+      // Corner ornaments
+      drawCornerOrnament(ctx, m2 + 22, m2 + 28, 1, 1, theme.cornerAccent);
+      drawCornerOrnament(ctx, W - m2 - 22, m2 + 28, -1, 1, theme.cornerAccent);
+      drawCornerOrnament(ctx, m2 + 22, H - m2 - 22, 1, -1, theme.cornerAccent);
+      drawCornerOrnament(ctx, W - m2 - 22, H - m2 - 22, -1, -1, theme.cornerAccent);
+
+      // 3. Top Crest & Program Label
+      const crestSize = 84;
+      const crestX = W / 2 - crestSize / 2;
+      const crestY = 166;
+      drawRoundedRect(ctx, crestX, crestY, crestSize, crestSize, 20);
+      ctx.fillStyle = theme.outerBorder;
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '800 38px "Inter", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("EA", W / 2, crestY + crestSize / 2 + 2);
+
+      // Top Program Pill
+      const progText = "EDUSKILL ARCHITECT  ·  TDLL6311 EDUCATOR MICRO-COURSE";
+      ctx.font = '700 22px "Inter", sans-serif';
+      const progW = ctx.measureText(progText).width + 64;
+      drawRoundedRect(ctx, W / 2 - progW / 2, 278, progW, 48, 24);
+      ctx.fillStyle = theme.pillBg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = theme.pillBorder;
+      ctx.stroke();
+
+      ctx.fillStyle = theme.pillText;
+      ctx.fillText(progText, W / 2, 303);
+
+      // 4. Main Title
+      ctx.fillStyle = theme.titleColor;
+      ctx.font = '800 84px "Inter", sans-serif';
+      ctx.fillText("CERTIFICATE OF COMPLETION", W / 2, 412);
+
+      // Decorative rule
+      ctx.strokeStyle = theme.divider;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 220, 474);
+      ctx.lineTo(W / 2 - 28, 474);
+      ctx.moveTo(W / 2 + 28, 474);
+      ctx.lineTo(W / 2 + 220, 474);
+      ctx.stroke();
+
+      ctx.fillStyle = theme.accentColor;
+      ctx.font = '700 24px "Inter", sans-serif';
+      ctx.fillText("★", W / 2, 475);
+
+      // 5. Presentation Line
+      ctx.fillStyle = "#475569";
+      ctx.font = '500 32px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText("This certificate is proudly presented to", W / 2, 542);
+
+      // 6. Recipient Name
+      const isCJKName = hasCJK(displayName);
+      const maxNameWidth = 1860;
+      let fontSize = isCJKName ? 104 : 112;
+      const fontFamily = isCJKName
+        ? '"Noto Serif TC", "Noto Sans TC", "Playfair Display", Georgia, serif'
+        : '"Playfair Display", "Noto Serif TC", Georgia, serif';
+      const fontStyle = isPlaceholder ? "italic 600" : "700";
+
+      ctx.font = `${fontStyle} ${fontSize}px ${fontFamily}`;
+      while (ctx.measureText(displayName).width > maxNameWidth && fontSize > 52) {
+        fontSize -= 4;
+        ctx.font = `${fontStyle} ${fontSize}px ${fontFamily}`;
+      }
+
+      ctx.fillStyle = isPlaceholder ? "#94A3B8" : theme.nameColor;
+      ctx.fillText(displayName, W / 2, 658);
+
+      const lineHalf = Math.min(540, Math.max(280, ctx.measureText(displayName).width / 2 + 56));
+      ctx.strokeStyle = theme.innerBorder;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - lineHalf, 730);
+      ctx.lineTo(W / 2 + lineHalf, 730);
+      ctx.stroke();
+
+      // Optional School / Organization
+      let nextY = 786;
+      if (org) {
+        ctx.fillStyle = "#334155";
+        ctx.font = '600 30px "Inter", "Noto Sans TC", sans-serif';
+        ctx.fillText(org, W / 2, 774);
+        nextY = 834;
+      }
+
+      // 7. Course Completion Statement
+      const stmtRegular = '500 30px "Inter", sans-serif';
+      const stmtBold = '700 30px "Inter", sans-serif';
+      drawCenteredRichLine(
+        ctx,
+        [
+          { text: "for successfully mastering the ", font: stmtRegular, color: "#334155" },
+          { text: "16 Prompt Engineering Techniques", font: stmtBold, color: "#0F172A" },
+          { text: " and building", font: stmtRegular, color: "#334155" },
+        ],
+        W / 2,
+        nextY
+      );
+      drawCenteredRichLine(
+        ctx,
+        [
+          { text: "a compliance-checked, upload-ready ", font: stmtRegular, color: "#334155" },
+          { text: "Classroom AI Skill in Google Gemini.", font: stmtBold, color: "#0F172A" },
+        ],
+        W / 2,
+        nextY + 46
+      );
+
+      // 8. Two Outcome Achievement Cards (LO1 + LO2)
+      const cardsY = org ? 934 : 914;
+      const cardW = 940;
+      const cardH = 216;
+      const gap = 48;
+      const startX = (W - (cardW * 2 + gap)) / 2;
+
+      drawOutcomeCard(ctx, startX, cardsY, cardW, cardH, {
+        cardBg: "#F8FAFF",
+        border: "#93C5FD",
+        badge: "✓  LO1 MASTERED",
+        badgeBg: "#EFF6FF",
+        badgeBorder: "#BFDBFE",
+        accent: "#1D4ED8",
+        title: "4 Prompt Families Classification",
+        subtitle: "5 / 5 Consecutive Mastery Streak Achieved",
+        body: "Distinguished Family A–D techniques and identified vague non-examples.",
+      });
+
+      drawOutcomeCard(ctx, startX + cardW + gap, cardsY, cardW, cardH, {
+        cardBg: "#F4FBF8",
+        border: "#6EE7B7",
+        badge: "✓  LO2 VERIFIED",
+        badgeBg: "#ECFDF5",
+        badgeBorder: "#A7F3D0",
+        accent: "#047857",
+        title: "Upload-Ready Gemini Skill Built",
+        subtitle: "Completion Code Verified + 5 / 5 Classroom Ready",
+        body: "Completed all 5 Write–Curate–Verify phases with [B7] Zero Personal Data guardrails.",
+      });
+
+      // 9. Footer
+      const footerLineY = 1480;
+      const leftCx = 520;
+      const rightCx = W - 520;
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = '700 32px "Inter", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText(dateStr, leftCx, footerLineY - 34);
+
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(leftCx - 210, footerLineY);
+      ctx.lineTo(leftCx + 210, footerLineY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = '700 20px "Inter", sans-serif';
+      ctx.fillText("DATE OF COMPLETION", leftCx, footerLineY + 34);
+
+      drawRosetteSeal(ctx, W / 2, 1456, theme);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = 'italic 700 36px "Playfair Display", Georgia, serif';
+      ctx.fillText("EduSkill Architect", rightCx, footerLineY - 34);
+
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(rightCx - 210, footerLineY);
+      ctx.lineTo(rightCx + 210, footerLineY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = '700 20px "Inter", sans-serif';
+      ctx.fillText("TDLL6311 · EDUCATOR AI SKILL DESIGN", rightCx, footerLineY + 34);
+
+      // Preview-only diagonal watermark until completion code is verified
+      if (!codeVerified) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.34);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.085)";
+        ctx.font = '800 92px "Inter", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("PREVIEW ONLY · VERIFY CODE TO UNLOCK", 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function setUnlockedUI(unlocked, codeText = "") {
+      codeVerified = unlocked;
+      verifiedCodeStr = codeText;
+      downloadPngBtn.disabled = !unlocked;
+      printPdfBtn.disabled = !unlocked;
+      if (unlocked) {
+        verifyBox.classList.add("verified");
+        codeInput.classList.remove("error");
+        codeInput.disabled = true;
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = "Verified ✓";
+        verifyStatus.className = "verify-status ok";
+        verifyStatus.textContent = `✓ Verified (${codeText}) — Certificate unlocked for download!`;
+        dlBtnLabel.textContent = "Download Certificate (PNG · 300 DPI)";
+        liveDot.classList.add("unlocked");
+        previewTitleText.textContent = "Live Certificate Preview (Unlocked)";
+      }
+      renderCertificate();
+    }
+
+    async function verifyCompletionCode() {
+      const code = codeInput.value.trim().toUpperCase();
+      if (!code) {
+        codeInput.classList.add("error");
+        verifyStatus.className = "verify-status err";
+        verifyStatus.textContent = "Please enter your WCV-XXXX-PASS code first.";
+        codeInput.focus();
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Checking...";
+      verifyStatus.className = "verify-status";
+      verifyStatus.textContent = "Verifying code with server...";
+
+      try {
+        const resp = await fetch("/api/verify-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.valid) {
+          codeInput.value = data.code || code;
+          setUnlockedUI(true, data.code || code);
+          return;
+        }
+        codeInput.classList.add("error");
+        verifyStatus.className = "verify-status err";
+        verifyStatus.textContent =
+          data.error || "Invalid Completion Code. Please check and try again.";
+        codeInput.focus();
+        codeInput.select();
+      } catch (_) {
+        verifyStatus.className = "verify-status err";
+        verifyStatus.textContent = "Network error while verifying code. Please try again.";
+      } finally {
+        if (!codeVerified) {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = "Verify";
+        }
+      }
+    }
+
+    function showToast(msg) {
+      statusText.textContent = msg;
+      statusToast.classList.add("visible");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => statusToast.classList.remove("visible"), 4000);
+    }
+
+    function validateBeforeExport() {
+      if (!codeVerified) {
+        codeInput.classList.add("error");
+        verifyStatus.className = "verify-status err";
+        verifyStatus.textContent = "Please verify your live WCV-XXXX-PASS code first.";
+        codeInput.focus();
+        return false;
+      }
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameInput.classList.add("error");
+        nameError.classList.add("visible");
+        nameInput.focus();
+        return false;
+      }
+      nameInput.classList.remove("error");
+      nameError.classList.remove("visible");
+      return true;
+    }
+
+    function safeFilename(name) {
+      const cleaned = name
+        .trim()
+        .replace(/[<>:"/\\|?*]+/g, "")
+        .replace(/\s+/g, "-")
+        .slice(0, 40);
+      return cleaned || "Educator";
+    }
+
+    verifyBtn.addEventListener("click", verifyCompletionCode);
+    codeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyCompletionCode();
+      }
+    });
+    codeInput.addEventListener("input", () => {
+      const cleaned = codeInput.value.replace(/\s+/g, "").toUpperCase().slice(0, 13);
+      if (codeInput.value !== cleaned) codeInput.value = cleaned;
+      codeInput.classList.remove("error");
+    });
+
+    [nameInput, orgInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        if (el === nameInput && nameInput.value.trim()) {
+          nameInput.classList.remove("error");
+          nameError.classList.remove("visible");
+        }
+        renderCertificate();
+      });
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      if (!validateBeforeExport()) return;
+      renderCertificate();
+      const link = document.createElement("a");
+      link.download = `EduSkill-Architect-Certificate-${safeFilename(nameInput.value)}.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast(`Downloaded PNG for ${nameInput.value.trim()}!`);
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      if (!validateBeforeExport()) return;
+      renderCertificate();
+      let printed = false;
+      const triggerPrintOnce = () => {
+        if (printed) return;
+        printed = true;
+        printImg.onload = null;
+        window.print();
+      };
+      printImg.onload = triggerPrintOnce;
+      printImg.src = canvas.toDataURL("image/png");
+      if (printImg.complete && printImg.naturalWidth > 0) {
+        triggerPrintOnce();
+      }
+    });
+
+    // Initial render + auto-verify if ?code=... passed in URL
+    renderCertificate();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => renderCertificate());
+    }
+    if (params.get("code")) {
+      verifyCompletionCode();
+    }
+  </script>
+</body>
+</html>
